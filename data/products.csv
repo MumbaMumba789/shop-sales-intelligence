@@ -1,0 +1,31 @@
+product_id,product_name,category,selling_price,unit_cost,shelf_life_days,reorder_level,lead_time_days
+P001,Rice 2kg,Staples,3.5,2.6,365,20,3
+P002,Maize meal 5kg,Staples,4.0,3.0,180,25,3
+P003,Cooking oil 1L,Staples,2.8,2.1,365,20,3
+P004,Sugar 1kg,Staples,1.6,1.2,365,25,3
+P005,Salt 1kg,Staples,0.6,0.4,730,15,3
+P006,Flour 2kg,Staples,2.2,1.65,180,15,3
+P007,Pasta 500g,Staples,1.3,0.95,365,15,3
+P008,Milk 1L,Dairy and bakery,1.5,1.1,7,20,2
+P009,Eggs tray of 30,Dairy and bakery,4.5,3.5,21,10,2
+P010,Butter 250g,Dairy and bakery,2.4,1.8,60,8,3
+P011,Yoghurt 500ml,Dairy and bakery,1.8,1.3,14,12,2
+P012,Bread loaf,Dairy and bakery,1.2,0.8,3,30,1
+P013,Bottled water,Drinks,0.5,0.3,365,40,2
+P014,Soft drink 2L,Drinks,2.0,1.4,180,25,2
+P015,Orange juice 1L,Drinks,2.2,1.6,90,10,2
+P016,Tea bags,Drinks,2.5,1.8,365,10,3
+P017,Instant coffee,Drinks,3.8,2.9,365,6,3
+P018,Tomatoes 1kg,Fresh,1.4,0.9,5,20,1
+P019,Onions 1kg,Fresh,1.1,0.7,21,20,1
+P020,Potatoes 1kg,Fresh,1.3,0.85,21,20,1
+P021,Bananas 1kg,Fresh,1.5,1.0,5,12,1
+P022,Chicken 1kg,Fresh,5.5,4.3,4,10,1
+P023,Biscuits,Snacks,1.0,0.65,180,20,3
+P024,Crisps,Snacks,0.9,0.55,120,20,3
+P025,Laundry bar soap,Household,0.8,0.5,730,20,3
+P026,Washing powder 1kg,Household,3.2,2.4,730,10,3
+P027,Dish liquid,Household,2.1,1.5,730,8,3
+P028,Toilet paper 4-pack,Household,2.6,1.9,730,12,3
+P029,Toothpaste,Household,1.9,1.3,730,8,3
+P030,Bath soap,Household,0.9,0.55,730,15,3

@@ -94,6 +94,30 @@ def match_products(names, catalogue_names):
     return names.map(match)
 
 
+def build_catalogue(names, prices):
+    """For shops with no product list: build one from the sales data itself.
+    Similar spellings are merged into the most common spelling."""
+    df = pd.DataFrame({"raw": names.astype(str).str.strip(), "price": prices})
+    df = df[df["raw"].str.lower().isin(["", "nan", "none"]) == False]
+    df["key"] = df["raw"].map(_norm)
+    counts = df["key"].value_counts()
+    canonical = []                       # most common spellings first
+    key_to_canonical = {}
+    for key in counts.index:
+        close = difflib.get_close_matches(key, canonical, n=1, cutoff=0.8)
+        if close:
+            key_to_canonical[key] = close[0]
+        else:
+            canonical.append(key)
+            key_to_canonical[key] = key
+    df["canonical"] = df["key"].map(key_to_canonical)
+    display = df.groupby("canonical")["raw"].agg(lambda s: s.value_counts().index[0])
+    price = df.groupby("canonical")["price"].median()
+    cat = pd.DataFrame({"product_name": display, "selling_price": price}).reset_index(drop=True)
+    cat.insert(0, "product_id", [f"P{i + 1:03d}" for i in range(len(cat))])
+    return cat
+
+
 # ---------------------------------------------------------------
 # 4. The main cleaning function (the app will reuse this)
 # ---------------------------------------------------------------
@@ -106,11 +130,14 @@ def clean_sales(raw, products=None, mapping=None):
         raise ValueError(f"Could not find these columns: {missing or ['date']}. "
                          "Pass a mapping like {'Item sold': 'product_name'}.")
 
-    # Duplicates
+    # Duplicates: only remove them when we can tell a copy from a genuine repeat sale
+    report["dedupe_skipped"] = False
     if "transaction_id" in df.columns:
         df = df.drop_duplicates(subset="transaction_id", keep="first")
-    else:
+    elif "timestamp" in df.columns:
         df = df.drop_duplicates(keep="first")
+    else:
+        report["dedupe_skipped"] = True   # two customers can buy the same thing on the same day
     report["duplicates_removed"] = report["rows_in"] - len(df)
 
     # Dates
@@ -131,7 +158,10 @@ def clean_sales(raw, products=None, mapping=None):
     else:
         df["unit_price"] = np.nan
 
-    # Product names
+    # Product names (build a catalogue from the data if none was supplied)
+    report["catalogue_built"] = products is None
+    if products is None:
+        products = build_catalogue(df["product_name"], df["unit_price"])
     if products is not None:
         df["product_name"] = match_products(df["product_name"], products["product_name"].tolist())
     else:

@@ -22,9 +22,10 @@ Owners of small groceries, mini supermarkets and kiosks who keep their sales in 
 
    There is also a "what if" box for questions like _what if I get 30% more customers than usual?_ and a downloadable order list.
 
-![Load step](docs/screenshot_load.png)
-![Your shop](docs/screenshot_shop.png)
-![What to do](docs/screenshot_advice.png)
+![Load step](docs/load.png)
+![Your shop](docs/dashboard.png)
+![What to do](docs/stock.png)
+![What to do](docs/warnings.png)
 
 ## Results
 
